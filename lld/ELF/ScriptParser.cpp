@@ -569,6 +569,7 @@ SmallVector<SectionCommand *, 0> ScriptParser::readOverlay() {
     addrExpr = readExpr();
     expect(":");
   }
+  bool noCrossRefs = consume("NOCROSSREFS");
   Expr lmaExpr = consume("AT") ? readParenExpr() : Expr{};
   expect("{");
 
@@ -598,6 +599,12 @@ SmallVector<SectionCommand *, 0> ScriptParser::readOverlay() {
     for (SectionCommand *od : v)
       static_cast<OutputDesc *>(od)->osec.memoryRegionName =
           std::string(regionName);
+  }
+  if (noCrossRefs) {
+    NoCrossRefCommand cmd;
+    for (SectionCommand *od : v)
+      cmd.outputSections.push_back(static_cast<OutputDesc *>(od)->osec.name);
+    ctx.script->noCrossRefs.push_back(std::move(cmd));
   }
 
   // According to the specification, at the end of the overlay, the location

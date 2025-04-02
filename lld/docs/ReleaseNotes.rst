@@ -96,6 +96,9 @@ ELF Improvements
   (`#94519 <https://github.com/llvm/llvm-project/pull/94519>`_)
 * ``R_X86_64_REX_GOTPCRELX`` of the addq form is no longer incorrectly optimized when the address is larger than 0x80000000.
 
+* Linker script ``OVERLAY`` descriptions now support virtual memory regions
+  (e.g. ``>region``) and ``NOCROSSREFS``.
+
 Breaking changes
 ----------------
 
